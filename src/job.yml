@@ -7,14 +7,14 @@ command: >-
   --metrics_output ${{outputs.metrics_output}}
 inputs:
   training_data:
-    type: <uri_file_or_uri_folder>
+    type: uri_file
     path: <azureml:data-asset-name@latest>
   reg_rate: 0.01
 outputs:
   metrics_output:
     type: uri_folder
 environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest
-compute: azureml:aml-cluster
+compute: ci-ai300-madou
 experiment_name: diabetes-training
 display_name: diabetes-train-command
 description: diabetes training job
